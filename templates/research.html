@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Legal Research | LegalAI Assistant{% endblock %}
+{% block content %}
+  <div class="card">
+    <h2 class="section-title">Search</h2>
+    <form method="post" style="display:grid; gap:12px;">
+      <div>
+        <label for="query">Query</label>
+        <input class="input" id="query" name="query" placeholder="e.g. force majeure clause enforceability" value="{{ query }}"/>
+      </div>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap:12px;">
+        <div>
+          <label for="jurisdiction">Jurisdiction</label>
+          <select id="jurisdiction" name="jurisdiction">
+            <option value="" {% if not filters.jurisdiction %}selected{% endif %}>Any</option>
+            <option value="US" {% if filters.jurisdiction=='US' %}selected{% endif %}>United States</option>
+            <option value="EU" {% if filters.jurisdiction=='EU' %}selected{% endif %}>European Union</option>
+            <option value="UK" {% if filters.jurisdiction=='UK' %}selected{% endif %}>United Kingdom</option>
+          </select>
+        </div>
+        <div>
+          <label for="from_date">From</label>
+          <input class="input" type="date" id="from_date" name="from_date" value="{{ filters.from_date }}"/>
+        </div>
+        <div>
+          <label for="to_date">To</label>
+          <input class="input" type="date" id="to_date" name="to_date" value="{{ filters.to_date }}"/>
+        </div>
+        <div>
+          <label for="type">Type</label>
+          <select id="type" name="type">
+            <option value="" {% if not filters.type %}selected{% endif %}>Any</option>
+            <option value="case" {% if filters.type=='case' %}selected{% endif %}>Case Law</option>
+            <option value="statute" {% if filters.type=='statute' %}selected{% endif %}>Statute</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn primary" type="submit">Search</button>
+    </form>
+  </div>
+
+  <h2 style="margin-top:24px;">Results</h2>
+  <div class="grid">
+    {% if results %}
+      {% for r in results %}
+        <div class="card">
+          <strong>{{ r.title }}</strong><br/>
+          <span class="muted">{{ r.citation }}</span>
+          <p>{{ r.summary }}</p>
+          <span class="badge">Relevance {{ (r.relevance * 100) | round(0) }}%</span>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="card"><em class="muted">No results yet. Run a search above.</em></div>
+    {% endif %}
+  </div>
+{% endblock %}

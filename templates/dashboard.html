@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | LegalAI Assistant{% endblock %}
+{% block content %}
+  <div class="grid">
+    <div class="card">
+      <h3 class="section-title">Active Cases</h3>
+      <div style="font-size:28px; font-weight:600;">{{ stats.active_cases }}</div>
+      <p class="muted">↗︎ +12% from last month</p>
+    </div>
+    <div class="card">
+      <h3 class="section-title">Documents Analyzed</h3>
+      <div style="font-size:28px; font-weight:600;">{{ stats.documents_analyzed }}</div>
+      <p class="muted">↗︎ +8% from last week</p>
+    </div>
+    <div class="card">
+      <h3 class="section-title">Research Queries</h3>
+      <div style="font-size:28px; font-weight:600;">{{ stats.research_queries }}</div>
+      <p class="muted">↗︎ +23% from last week</p>
+    </div>
+    <div class="card">
+      <h3 class="section-title">Time Saved</h3>
+      <div style="font-size:28px; font-weight:600;">{{ stats.time_saved }}</div>
+      <p class="muted">This month</p>
+    </div>
+  </div>
+
+  <h2 style="margin-top:24px;">Tools</h2>
+  <div class="grid">
+    <div class="card">
+      <h3 class="section-title">Document Analysis</h3>
+      <p>Upload contracts for quick AI analysis and risk assessment.</p>
+      <a class="btn" href="{{ url_for('documents') }}">Analyze Document</a>
+    </div>
+    <div class="card">
+      <h3 class="section-title">Legal Research</h3>
+      <p>Search case law, statutes, and precedents.</p>
+      <a class="btn" href="{{ url_for('research') }}">Start Research</a>
+    </div>
+    <div class="card">
+      <h3 class="section-title">Client Management</h3>
+      <p>Track clients, notes, and contacts.</p>
+      <a class="btn" href="{{ url_for('clients') }}">View Clients</a>
+    </div>
+    <div class="card">
+      <h3 class="section-title">AI Chat Assistant</h3>
+      <p>Ask legal questions and get informative responses.</p>
+      <a class="btn" href="{{ url_for('chat') }}">Start Chat</a>
+    </div>
+    <div class="card">
+      <h3 class="section-title">Compliance Check</h3>
+      <p>Paste text for a quick compliance scan.</p>
+      <a class="btn" href="{{ url_for('compliance') }}">Run Check</a>
+    </div>
+    <div class="card">
+      <h3 class="section-title">Legal Forms</h3>
+      <p>Create NDAs, service agreements, offers, and leases.</p>
+      <a class="btn" href="{{ url_for('forms') }}">Generate Form</a>
+    </div>
+  </div>
+{% endblock %}

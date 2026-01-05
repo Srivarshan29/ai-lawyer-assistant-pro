@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}AI Chat | LegalAI Assistant{% endblock %}
+{% block content %}
+  <div class="card">
+    <h2 class="section-title">AI Legal Assistant</h2>
+    <form method="post" style="display:flex; gap:8px;">
+      <input class="input" name="message" placeholder="Ask a legal question..." />
+      <button class="btn primary" type="submit">Send</button>
+    </form>
+    <form method="post" action="{{ url_for('reset_chat') }}" style="margin-top:8px;">
+      <button class="btn" type="submit">Reset</button>
+    </form>
+  </div>
+  <div class="card" style="margin-top:16px;">
+    {% if messages %}
+      <ul class="list">
+        {% for m in messages %}
+          <li><strong>{{ m.role.title() }}:</strong> {{ m.content }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <em class="muted">No messages yet.</em>
+    {% endif %}
+  </div>
+  <p class="muted">Disclaimer: This tool provides general information and is not legal advice.</p>
+{% endblock %}

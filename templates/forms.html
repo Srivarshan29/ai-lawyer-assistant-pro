@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Legal Forms | LegalAI Assistant{% endblock %}
+{% block content %}
+  <div class="grid">
+    <div class="card">
+      <h2 class="section-title">Template</h2>
+      <form method="post" style="display:grid; gap:12px;">
+        <div>
+          <label for="template">Choose a template</label>
+          <select id="template" name="template" onchange="this.form.submit()">
+            {% for key, spec in templates.items() %}
+              <option value="{{ key }}" {% if key == current_key %}selected{% endif %}>{{ spec.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div>
+          <label for="filename">File name</label>
+          <input class="input" id="filename" name="filename" value="{{ filename }}" />
+        </div>
+
+        {% for field in fields %}
+          <div>
+            <label for="{{ field }}">{{ field.replace('_',' ').title() }}</label>
+            <input class="input" id="{{ field }}" name="{{ field }}" value="{{ form_data.get(field, '') }}" />
+          </div>
+        {% endfor %}
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn primary" type="submit">Preview</button>
+          <button class="btn" name="download_txt" value="1" type="submit">Download .txt</button>
+          <button class="btn" name="download_doc" value="1" type="submit">Download .doc</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Preview</h2>
+      {% if output %}
+        <pre style="white-space: pre-wrap;">{{ output }}</pre>
+      {% else %}
+        <p class="muted">Fill fields and click Preview.</p>
+      {% endif %}
+      <p class="muted">Disclaimer: This generated form is for informational purposes and is not legal advice.</p>
+    </div>
+  </div>
+{% endblock %}

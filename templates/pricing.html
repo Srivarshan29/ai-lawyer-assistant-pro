@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Pricing | LegalAI Assistant{% endblock %}
+{% block content %}
+  <div class="grid">
+    <div class="card">
+      <h2 class="section-title">Free</h2>
+      <ul class="list">
+        <li>Document uploads (local)</li>
+        <li>Basic research and compliance tools</li>
+        <li>Clients (local SQLite)</li>
+      </ul>
+      <button class="btn">Current Plan</button>
+    </div>
+    <div class="card">
+      <h2 class="section-title">Pro</h2>
+      <ul class="list">
+        <li>AI-powered drafting & research</li>
+        <li>Private storage + signed links</li>
+        <li>Advanced compliance rules</li>
+        <li>Priority support</li>
+      </ul>
+      <button class="btn primary">Upgrade</button>
+    </div>
+  </div>
+{% endblock %}

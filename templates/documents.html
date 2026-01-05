@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Documents | LegalAI Assistant{% endblock %}
+{% block content %}
+  <div class="card">
+    <h2 class="section-title">Upload Document</h2>
+    <form method="post" enctype="multipart/form-data" style="display:grid; gap:12px; max-width:480px;">
+      <input class="input" type="file" name="file" required />
+      <button class="btn primary" type="submit">Upload</button>
+    </form>
+  </div>
+
+  <h2 style="margin-top:24px;">Uploaded Files</h2>
+  <div class="card">
+    {% if files %}
+      <ul class="list">
+        {% for f in files %}
+          <li>
+            {{ f.name }} — {{ (f.size / 1024) | round(1) }} KB
+            &nbsp; <a href="{{ url_for('download_file', fname=f.name) }}">Download</a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">No files uploaded yet.</p>
+    {% endif %}
+  </div>
+{% endblock %}
